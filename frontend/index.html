@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>CloudCare Hospital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f8fc;
+  color: #26364a;
+}
+
+header {
+  background: #087f8c;
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+
+.hero {
+  background: linear-gradient(120deg,#087f8c,#42b7bd);
+  color: white;
+  text-align: center;
+  padding: 75px 15px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+button {
+  background: #087f8c;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hero button {
+  background: white;
+  color: #087f8c;
+  margin-top: 20px;
+}
+
+.section {
+  padding: 45px 7%;
+}
+
+.section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.doctors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.doctor {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #0001;
+}
+
+.doctor img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.doctor h3 {
+  margin: 15px;
+}
+
+.doctor p {
+  margin: 10px;
+  color: #087f8c;
+}
+
+form {
+  max-width: 550px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #0001;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+label {
+  font-weight: bold;
+}
+
+footer {
+  background: #123c49;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+#result {
+  margin-top: 15px;
+  color: green;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🏥 CloudCare Hospital</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#booking">Book Appointment</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Your Health, Our Priority</h1>
+  <p>Book your doctor appointment online easily.</p>
+  <button onclick="location.href='#booking'">
+    Book Now
+  </button>
+</section>
+
+<section class="section" id="doctors">
+  <h2>Our Specialist Doctors</h2>
+
+  <div class="doctors">
+
+    <div class="doctor">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300">
+      <h3>Dr. Rahul</h3>
+      <p>Cardiologist</p>
+    </div>
+
+    <div class="doctor">
+      <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300">
+      <h3>Dr. Priya</h3>
+      <p>Dermatologist</p>
+    </div>
+
+    <div class="doctor">
+      <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300">
+      <h3>Dr. Arjun</h3>
+      <p>Neurologist</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <h2>Book Your Appointment</h2>
+
+  <form id="bookingForm">
+
+    <label>Patient Name</label>
+    <input id="name" required placeholder="Enter your name">
+
+    <label>Email Address</label>
+    <input id="email" type="email" required placeholder="Enter email">
+
+    <label>Phone Number</label>
+    <input id="phone" required type="tel" placeholder="Enter phone">
+
+    <label>Select Doctor</label>
+    <select id="doctor" required>
+      <option value="">Choose Doctor</option>
+      <option>Dr. Rahul - Cardiologist</option>
+      <option>Dr. Priya - Dermatologist</option>
+      <option>Dr. Arjun - Neurologist</option>
+    </select>
+
+    <label>Appointment Date</label>
+    <input id="date" type="date" required>
+
+    <label>Appointment Time</label>
+    <select id="time" required>
+      <option value="">Select time</option>
+      <option>10:00 AM</option>
+      <option>11:00 AM</option>
+      <option>02:00 PM</option>
+      <option>04:00 PM</option>
+    </select>
+
+    <label>Reason for Visit</label>
+    <textarea id="reason" required placeholder="Enter reason"></textarea>
+
+    <button type="submit">Confirm Appointment</button>
+
+    <p id="result"></p>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 CloudCare Hospital | AWS Cloud Project</p>
+</footer>
+
+<script>
+const API_URL = "https://9vaofpdpq2.execute-api.us-east-1.amazonaws.com/appointments";
+
+document.getElementById("date").min =
+  new Date().toISOString().split("T")[0];
+
+document.getElementById("bookingForm")
+.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const appointment = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    doctor: document.getElementById("doctor").value,
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    reason: document.getElementById("reason").value
+  };
+
+  const result = document.getElementById("result");
+
+  try {
+    result.innerText = "Submitting appointment...";
+
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(appointment)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || "Booking failed");
+
+    result.innerText =
+      "Appointment booked! Booking ID: " + data.appointmentId;
+
+    this.reset();
+
+  } catch(error) {
+    result.innerText = "Booking failed: " + error.message;
+  }
+});
+</script>
+
+</body>
+</html>
