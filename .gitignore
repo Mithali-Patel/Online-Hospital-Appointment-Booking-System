@@ -1,0 +1,16 @@
+# Python / AWS Lambda cache
+__pycache__/
+*.py[cod]
+*.zip
+
+# Environment variables & AWS credentials
+.env
+*.pem
+aws_credentials.txt
+
+# Editor / VS Code settings
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
